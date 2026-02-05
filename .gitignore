@@ -1,0 +1,26 @@
+﻿# Compiled executables and objects
+*.exe
+*.o
+*.obj
+*.pdb
+*.ilk
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Project specific files to ignore
+library_single.exe
+test_gcc.exe
+library.exe
+
+# Archive files (except the one we need for submission)
+*.zip
+!library-management-system.zip
