@@ -1,4 +1,4 @@
-﻿#ifndef MEMBER_H
+#ifndef MEMBER_H
 #define MEMBER_H
 
 #include <string>
@@ -18,7 +18,6 @@ public:
     
     std::string getName() const;
     std::string getMemberId() const;
-    std::vector<Book*> getBorrowedBooks() const;
     int getMaxBooks() const;
     int getBorrowedCount() const;
     
@@ -39,4 +38,4 @@ public:
     void display() const override;
 };
 
-#endif // MEMBER_H
+#endif

@@ -1,43 +1,27 @@
-﻿#ifndef MYLIBRARY_H
+#ifndef MYLIBRARY_H
 #define MYLIBRARY_H
 
 #include "library.h"
 #include <vector>
-#include <memory>
-
-class BookRepository {
-private:
-    std::vector<Book> books;
-
-public:
-    void addBook(const Book& book);
-    Book* findBookByISBN(const std::string& isbn);
-    std::vector<Book>& getAllBooks();
-    const std::vector<Book>& getAllBooks() const;
-    void displayAllBooks() const;
-};
 
 class MyLibrary : public AbstractLibrary {
 private:
-    BookRepository bookRepo;
+    std::vector<Book> books;
     std::vector<Member*> members;
+    
+    Book* findBookByISBN(const std::string& isbn);
+    Member* findMemberById(const std::string& memberId);
     
 public:
     MyLibrary();
-    virtual ~MyLibrary();
+    ~MyLibrary();
     
     void addBook(const Book& book) override;
-    bool borrowBook(Member* member, const std::string& isbn) override;
-    bool returnBook(Member* member, const std::string& isbn) override;
-    void displayAllBooks() const override;
-    void displayAllMembers() const override;
-    
-    void registerMember(Member* member);
-    Book* findBook(const std::string& isbn) override;
-    Member* findMember(const std::string& memberId) override;
-    
-    BookRepository& getBookRepository();
-    const std::vector<Member*>& getMembers() const;
+    void registerMember(Member* member) override;
+    bool borrowBook(const std::string& memberId, const std::string& isbn) override;
+    bool returnBook(const std::string& memberId, const std::string& isbn) override;
+    void displayBooks() const override;
+    void displayMembers() const override;
 };
 
-#endif // MYLIBRARY_H
+#endif
